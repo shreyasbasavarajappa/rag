@@ -11,13 +11,15 @@ SETTINGS_YAML_PATH = Path(__file__).parent.parent.parent.parent / "config" / "se
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(yaml_file=SETTINGS_YAML_PATH)
+    model_config = SettingsConfigDict(yaml_file=SETTINGS_YAML_PATH, env_file=".env")
 
     app_name: str
     opensearch_host: str
     opensearch_port: int
     embedding_model: str
     embedding_dims: int
+    answer_model: str
+    gemini_api_key: str
 
     @classmethod
     def settings_customise_sources(

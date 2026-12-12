@@ -32,22 +32,22 @@ Pace: about 5 sessions a week, 60–90 minutes each. Week 0 is setup.
   - Python: `pathlib`, file I/O, `glob`, generators with `yield`, `@dataclass` for a `Document`.
   - RAG: documents vs chunks; keeping source metadata for citations later.
   - Exercise: load `data/raw/` and print document count and total characters.
-- [ ] **S1.2 Chunking**
+- [x] **S1.2 Chunking**
   - Build: `ingestion/chunking.py`: ~512-token chunks, 15% overlap, structure-aware (split on headings first).
   - Python: list slicing, comprehensions, `itertools`, counting tokens (`tiktoken` or a simple tokenizer).
   - RAG: chunk size vs precision/recall, overlap, structure-aware chunking.
   - Exercise: `pytest.mark.parametrize` tests for overlap and for never splitting a heading's first line.
-- [ ] **S1.3 Embeddings client**
+- [x] **S1.3 Embeddings client**
   - Build: `llm/gemini.py` `embed(texts, task_type)` with batching, retries and L2 normalization.
   - Python: `httpx` or the `google-genai` SDK, `async`/`await` basics, retries (`tenacity`), `numpy` for normalization.
   - RAG: embeddings, task types (RETRIEVAL_DOCUMENT vs RETRIEVAL_QUERY), cosine vs dot product, why normalize.
   - Exercise: embed 3 sentences and compute cosine similarity by hand with numpy.
-- [ ] **S1.4 Index mapping**
+- [x] **S1.4 Index mapping**
   - Build: `store/mappings.py`: `text` (BM25), `knn_vector` (768, HNSW, cosine), metadata fields, `content_hash`.
   - Python: dictionaries as JSON, `json` module, constants and enums.
   - RAG: HNSW (`m`, `ef_construction`, `ef_search`), what quantization would change.
   - Exercise: create the index and read its mapping back.
-- [ ] **S1.5 Ingest pipeline**
+- [x] **S1.5 Ingest pipeline**
   - Build: `ingestion/pipeline.py` + `scripts/ingest.py`: load → chunk → embed in batches → bulk index; skip unchanged chunks via `content_hash`.
   - Python: `hashlib`, bulk helpers, progress bars (`tqdm`), a small CLI (`typer` or `argparse`).
   - RAG: idempotent ingestion, re-indexing cost, why hashing saves embedding spend.
@@ -55,43 +55,43 @@ Pace: about 5 sessions a week, 60–90 minutes each. Week 0 is setup.
 
 ## Week 2 — Phase 2: Hybrid search API
 
-- [ ] **S2.1 Lexical search**
+- [x] **S2.1 Lexical search**
   - Build: `retrieval/lexical.py` (BM25 query with filters).
   - Python: `typing.Protocol` for a common `Retriever` interface (compare with Java interfaces).
   - RAG: BM25 scoring (term frequency, IDF, length normalization).
   - Exercise: 5 queries where BM25 wins (error codes, exact names).
-- [ ] **S2.2 Vector search**
+- [x] **S2.2 Vector search**
   - Build: `retrieval/vector.py` (k-NN query with metadata filters).
   - Python: dependency injection by passing clients in; testing with fakes.
   - RAG: approximate nearest neighbour, `k` vs `num_candidates`, pre- vs post-filtering.
   - Exercise: 5 queries where vector wins (paraphrases).
-- [ ] **S2.3 Hybrid search**
+- [x] **S2.3 Hybrid search**
   - Build: `retrieval/hybrid.py` with an OpenSearch search pipeline (min_max + arithmetic_mean, 0.3/0.7) and weight overrides.
   - Python: `functools`, keyword arguments, sensible defaults.
   - RAG: score normalization, min-max vs z-score, arithmetic mean vs RRF.
   - Exercise: implement RRF yourself in pure Python and compare its ranking with the pipeline's.
-- [ ] **S2.4 FastAPI `/search`**
+- [x] **S2.4 FastAPI `/search`**
   - Build: `api/main.py`, `routes/search.py`: query, mode, top_k, filters, weights → hits, scores, metadata, latency.
   - Python: FastAPI, pydantic request/response models, `async` endpoints, `time.perf_counter`.
   - RAG: what a retrieval API should return so evals can use it.
   - Exercise: call all three modes with `curl` and with a pytest `TestClient` test.
-- [ ] **S2.5 Integration tests**
+- [x] **S2.5 Integration tests**
   - Build: `tests/integration` against the Docker OpenSearch.
   - Python: pytest fixtures, scopes, `conftest.py`, markers to skip slow tests.
   - Exercise: all three modes and metadata filters pass. **Phase 2 done.**
 
 ## Week 3 — Phase 3: RAG answers
 
-- [ ] **S3.1 Context packing**
+- [x] **S3.1 Context packing**
   - Build: `generation/context.py`: pack top chunks into a token budget, labelled `[1]`, `[2]`…
   - Python: sorting with `key=`, `enumerate`, f-strings, string building.
   - RAG: context windows, "lost in the middle", ordering and deduplicating chunks.
   - Exercise: unit test that the budget is never exceeded.
-- [ ] **S3.2 Versioned prompts**
+- [x] **S3.2 Versioned prompts**
   - Build: `generation/prompts.py`: answer only from context, cite sources, say "I don't know".
   - Python: templates, `Enum` for prompt versions, module-level constants.
   - RAG: grounding, refusal behaviour, why prompts need versions.
-- [ ] **S3.3 `/ask` endpoint**
+- [x] **S3.3 `/ask` endpoint**
   - Build: `generation/rag.py` + `routes/ask.py`: answer, citations, chunks used, prompt version, models, latency.
   - Python: composing functions, error handling around external APIs, timeouts.
   - RAG: retrieval → generation flow, citation mapping.
