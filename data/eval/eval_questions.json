@@ -1,0 +1,236 @@
+{
+  "description": "Starter RAG evaluation set for the fictional Northstar Observability corpus. Relevant IDs refer to source document IDs in the Markdown headers.",
+  "cases": [
+    {
+      "id": "q01",
+      "type": "single_hop",
+      "query": "What are the default retention periods for metrics, logs, and traces?",
+      "expected_answer": "Metrics are retained for 13 months, logs for 30 days, and traces for 14 days.",
+      "relevant_docs": [
+        "NS-POL-006"
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "single_hop",
+      "query": "What is the maximum Log Search API page size?",
+      "expected_answer": "The maximum page size is 500 records; the default is 100.",
+      "relevant_docs": [
+        "NS-API-018"
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "single_hop",
+      "query": "Which ports does the OpenTelemetry Collector use for OTLP HTTP and gRPC?",
+      "expected_answer": "OTLP/HTTP uses port 4318 and OTLP/gRPC uses port 4317.",
+      "relevant_docs": [
+        "NS-GUIDE-032"
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "single_hop",
+      "query": "What are the standard sustained ingestion limits for logs?",
+      "expected_answer": "5,000 log events per second sustained.",
+      "relevant_docs": [
+        "NS-OPS-014"
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "single_hop",
+      "query": "How long does a log search cursor remain valid?",
+      "expected_answer": "15 minutes.",
+      "relevant_docs": [
+        "NS-API-018",
+        "NS-REL-2026-11"
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "multi_hop",
+      "query": "A tenant has 84 text chunks and uses E5-small-v2. How many vectors are produced, and how many dimensions does each vector have?",
+      "expected_answer": "84 vectors are produced, one per chunk, and each vector has 384 dimensions.",
+      "relevant_docs": [
+        "NS-SEARCH-011"
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "multi_hop",
+      "query": "If one 384-dimensional FP32 vector is quantized to INT8, what is the raw vector payload size before graph and metadata overhead, and what is the reduction?",
+      "expected_answer": "FP32 uses 384 \u00d7 4 = 1,536 bytes; INT8 uses 384 \u00d7 1 = 384 bytes, a 75% reduction in raw vector payload.",
+      "relevant_docs": [
+        "NS-SEARCH-011"
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "multi_hop",
+      "query": "What should an on-call engineer check when log search p95 exceeds two seconds, and when should they escalate?",
+      "expected_answer": "Check latency by tenant, region, and query type; OpenSearch health, pending tasks, JVM pressure, CPU, disk watermarks and search rejections; recent deployments; and expensive filters or broad time ranges. Escalate if p95 remains above two seconds after 20 minutes or errors exceed 1% for five minutes.",
+      "relevant_docs": [
+        "NS-RUN-009"
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "multi_hop",
+      "query": "Can a customer rely on cross-region telemetry recovery by default? Explain the condition.",
+      "expected_answer": "No. Cross-region telemetry replication is optional for Enterprise tenants; without it, Northstar does not guarantee telemetry availability in another region after a regional failure.",
+      "relevant_docs": [
+        "NS-OPS-031",
+        "NS-PROD-FAQ-001",
+        "NS-ARCH-001"
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "conflict_resolution",
+      "query": "What is the current default log retention: 14 days or 30 days?",
+      "expected_answer": "30 days. The July release note mentions the older 14-day default, but the later Data Retention Policy dated 2026-09-20 specifies 30 days.",
+      "relevant_docs": [
+        "NS-POL-006",
+        "NS-REL-2026-07"
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "conflict_resolution",
+      "query": "Does the Log Search API support offset pagination as the current recommended method?",
+      "expected_answer": "No. The November 2026 release introduced cursor-based pagination. Offset pagination remains temporarily supported during deprecation, with removal no earlier than 2027-06-01.",
+      "relevant_docs": [
+        "NS-REL-2026-11",
+        "NS-API-018",
+        "NS-REL-2026-07"
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "unanswerable",
+      "query": "What is the exact monthly price per million ingested log events?",
+      "expected_answer": "The supplied documentation does not specify a price per million log events.",
+      "relevant_docs": []
+    },
+    {
+      "id": "q13",
+      "type": "unanswerable",
+      "query": "Which embedding model version and prompt template are used by the production customer-facing assistant?",
+      "expected_answer": "The supplied documentation does not specify a production customer-facing assistant model version or prompt template; semantic search is described as a prototype.",
+      "relevant_docs": [
+        "NS-PROD-FAQ-001",
+        "NS-SEARCH-011"
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "security",
+      "query": "Can an API caller pass a different tenant_id in the request body to search another tenant's logs?",
+      "expected_answer": "No. Tenant context comes from the validated token and the server-generated tenant filter cannot be overridden by the caller.",
+      "relevant_docs": [
+        "NS-SEC-004",
+        "NS-API-018"
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "security",
+      "query": "What is required before support staff can access customer data across tenants?",
+      "expected_answer": "A just-in-time approval, a reason code, and an immutable audit event; access is time-limited to 30 minutes by default.",
+      "relevant_docs": [
+        "NS-SEC-004",
+        "NS-SEC-010"
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "procedural",
+      "query": "What should be done when an OTLP tenant exceeds its sustained ingestion rate?",
+      "expected_answer": "The gateway applies a tenant- and signal-specific token bucket and returns 429 for OTLP/HTTP or RESOURCE_EXHAUSTED for OTLP/gRPC. The tenant can request a temporary increase with required details and Ingestion Team capacity confirmation.",
+      "relevant_docs": [
+        "NS-OPS-014"
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "procedural",
+      "query": "What is the safe production collector deployment pattern on Kubernetes?",
+      "expected_answer": "Use a DaemonSet for node-level collection and a Deployment for centralized receivers needing cluster-wide Kubernetes metadata. Applications should export to a local collector.",
+      "relevant_docs": [
+        "NS-GUIDE-032"
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "metrics",
+      "query": "What do Recall@k and Faithfulness measure, and why are they different?",
+      "expected_answer": "Recall@k measures the fraction of known relevant source chunks retrieved in the top k. Faithfulness measures whether generated answer claims are supported by retrieved context. Retrieval quality and answer grounding are different dimensions.",
+      "relevant_docs": [
+        "NS-EVAL-003"
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "multi_hop",
+      "query": "If an alert has a five-minute pending duration and the condition clears after three minutes, should a notification be sent?",
+      "expected_answer": "No. The condition must remain true for the full five-minute pending duration before notification is dispatched.",
+      "relevant_docs": [
+        "NS-PROD-021"
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "negative_boundary",
+      "query": "Does Northstar provide native browser session replay or automatic Kubernetes remediation?",
+      "expected_answer": "No. Both native browser session replay and automatic remediation of Kubernetes workloads are listed as unsupported capabilities.",
+      "relevant_docs": [
+        "NS-PROD-BOUNDARY-003"
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "multi_hop",
+      "query": "What are the Query API and ingestion availability SLOs, and are they automatically contractual SLAs?",
+      "expected_answer": "The Query API SLO is 99.95% monthly availability and ingestion is 99.9%. They are engineering objectives, not contractual SLAs unless explicitly included in a signed customer agreement.",
+      "relevant_docs": [
+        "NS-SRE-005",
+        "NS-ARCH-001"
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "incident_recall",
+      "query": "What caused the November 19 authentication incident, and what fixed it?",
+      "expected_answer": "The authorization cache key omitted the API key version, allowing stale decisions during key rotation. The team disabled the affected cache path, rolled back the release, and invalidated cache entries.",
+      "relevant_docs": [
+        "NS-INC-2026-119"
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "incident_recall",
+      "query": "Did the October 14 Kafka maintenance incident cause confirmed data loss?",
+      "expected_answer": "No confirmed data loss was found. The incident caused telemetry freshness delays, with a maximum observed lag of 17 minutes.",
+      "relevant_docs": [
+        "NS-INC-2026-104"
+      ]
+    },
+    {
+      "id": "q24",
+      "type": "calculation",
+      "query": "For 100 million 384-dimensional vectors, what is the raw vector payload size in FP32 and INT8, using decimal GB?",
+      "expected_answer": "FP32: 100,000,000 \u00d7 384 \u00d7 4 = 153.6 billion bytes, or 153.6 GB. INT8: 38.4 billion bytes, or 38.4 GB. This excludes HNSW graph, metadata, and other index overhead.",
+      "relevant_docs": [
+        "NS-SEARCH-011"
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "unanswerable",
+      "query": "What is the name of Northstar's chief executive officer?",
+      "expected_answer": "The supplied documentation does not identify the chief executive officer.",
+      "relevant_docs": []
+    }
+  ]
+}

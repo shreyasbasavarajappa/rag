@@ -1,0 +1,5 @@
+app_name: rag_eval
+opensearch_host: localhost
+opensearch_port: 9200
+embedding_model: gemini-embedding-001
+embedding_dims: 768
